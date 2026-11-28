@@ -222,6 +222,39 @@ if command -v fork >/dev/null 2>&1; then
     forkon
 fi
 
+# TechSmart (NOT extracted/duplicated to tsk-website/.../shell_commands.sh)
+alias pmmd='pm mergedeploy '
+# Code Review: Create a GitHub PR for the current branch
+alias pmcr=pmpr
+pmpr () {
+    local head
+    head="$(git symbolic-ref --quiet --short HEAD)" || {
+        echo "Not on a branch (detached HEAD)."
+        return 1
+    }
+
+    local base
+    if git show-ref --verify --quiet refs/remotes/origin/develop; then
+        base="develop"
+    elif git show-ref --verify --quiet refs/remotes/origin/main; then
+        base="main"
+    else
+        echo "Neither origin/develop nor origin/main exists."
+        return 1
+    fi
+
+    git show-ref --verify --quiet "refs/remotes/origin/${head}" || {
+        echo "Current branch '${head}' is not pushed to origin."
+        return 1
+    }
+
+    gh pr create --base "${base}" --head "${head}" --fill "$@"
+}
+# CI: Create a CI job for the current commit, which must already be pushed remotely
+pmci () {
+    gh workflow run .github/workflows/ci.yaml --ref "$(git rev-parse --abbrev-ref HEAD)"
+}
+
 # Virtualenv (extracted/duplicated to tsk-website/.../shell_commands.sh)
 alias ve='virtualenv '
 alias ves='ve venv'
