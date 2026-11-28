@@ -179,6 +179,21 @@ alias gmnff='git merge --no-ff '
 
 # Git (NOT extracted/duplicated to tsk-website/.../shell_commands.sh)
 alias gbm='gb -m '
+alias grim='gri main'
+gcf () {
+    if [ "$#" -ne 1 ] && [ "$#" -ne 2 ]; then
+        echo "Usage: gcf <commit> [message]" >&2
+        return 1
+    fi
+    if [ -n "$2" ]; then
+        git commit --fixup="$1" -m "$2"
+    else
+        git commit --fixup="$1"
+    fi
+}
+alias gria='gri --autosquash'
+alias griad='gria develop'
+alias griam='gria main'
 
 # Git + (most open source projects)
 alias gc-m='gc $(git_main_branch)'
