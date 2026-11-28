@@ -210,18 +210,6 @@ if command -v gvc >/dev/null 2>&1; then
     gvcon
 fi
 
-# Git Experimental: fork
-forkon () {
-    gx () { fork ; }
-}
-forkoff () {
-    gx () { gitx --all ; }
-}
-# If fork available then use it for graph visualization instead of gitx
-if command -v fork >/dev/null 2>&1; then
-    forkon
-fi
-
 # TechSmart (NOT extracted/duplicated to tsk-website/.../shell_commands.sh)
 alias pmmd='pm mergedeploy '
 # Code Review: Create a GitHub PR for the current branch
